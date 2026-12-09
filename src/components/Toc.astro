@@ -1,0 +1,66 @@
+---
+import type { TocItem } from '../lib/toc';
+
+// Table of contents: a sticky sidebar on desktop, a collapsible block on
+// mobile. Astro auto-assigns the heading `id`s these anchors point to.
+interface Props {
+  items: TocItem[];
+}
+const { items } = Astro.props;
+---
+
+<details class="toc" open>
+  <summary>Contents</summary>
+  <nav aria-label="Table of contents">
+    <ul>
+      {items.map((h) => (
+        <li class="toc__item" data-level={h.level} style={`--lvl:${h.level}`}>
+          <a href={`#${h.slug}`}>{h.text}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</details>
+
+<script>
+  // Scroll-spy: highlight the ToC link for the section currently in view.
+  // ponytail: rootMargin heuristic marks a heading "active" once it passes
+  // ~30% down the viewport; good enough, no per-pixel tracking needed.
+  const links = new Map<string, HTMLAnchorElement>();
+  document.querySelectorAll<HTMLAnchorElement>('.toc a[href^="#"]').forEach((a) => {
+    links.set(decodeURIComponent(a.hash.slice(1)), a);
+  });
+  const targets = [...links.keys()]
+    .map((id) => document.getElementById(id))
+    .filter((el): el is HTMLElement => el !== null);
+
+  if (targets.length) {
+    let current: string | null = null;
+    const setActive = (id: string) => {
+      if (id === current) return;
+      links.forEach((a) => a.removeAttribute('aria-current'));
+      links.get(id)?.setAttribute('aria-current', 'true');
+      current = id;
+    };
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible.length) setActive(visible[0].target.id);
+      },
+      { rootMargin: '-72px 0px -70% 0px', threshold: 0 }
+    );
+    targets.forEach((t) => observer.observe(t));
+  }
+
+  // Collapse the ToC by default on mobile; reopen it when widening to desktop.
+  const tocEl = document.querySelector<HTMLDetailsElement>('details.toc');
+  if (tocEl) {
+    const wide = window.matchMedia('(min-width: 900px)');
+    if (!wide.matches) tocEl.open = false;
+    wide.addEventListener('change', (e) => {
+      if (e.matches) tocEl.open = true;
+    });
+  }
+</script>

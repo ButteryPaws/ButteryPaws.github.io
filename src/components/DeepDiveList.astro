@@ -1,0 +1,27 @@
+---
+import { hrefOf, type DeepDive } from '../lib/deepdives';
+
+// A short list of deep-dive pages: used at the end of a parent post, and as
+// "other deep dives" at the end of a deep-dive page. Renders nothing if empty.
+interface Props {
+  entries: DeepDive[];
+  heading: string;
+}
+const { entries, heading } = Astro.props;
+---
+
+{
+  entries.length > 0 && (
+    <section class="deep-dives" aria-label={heading}>
+      <h2 class="deep-dives__title">{heading}</h2>
+      <ul>
+        {entries.map((d) => (
+          <li>
+            <a href={hrefOf(d)}>{d.data.title}</a>
+            {d.data.description && <span class="deep-dives__desc">{d.data.description}</span>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}

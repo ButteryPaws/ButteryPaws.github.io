@@ -1,0 +1,74 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import Prompt from '../components/Prompt.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import Toc from '../components/Toc.astro';
+import DeepDiveList from '../components/DeepDiveList.astro';
+import { buildToc, TOC_MIN_ENTRIES, type Heading } from '../lib/toc';
+import { nameOf, parentSlugOf, type DeepDive } from '../lib/deepdives';
+
+// A deep dive: a detail page hanging off one blog post. Same look as a post,
+// but framed by its parent (breadcrumb + back-link to the card that led here)
+// instead of tags and prev/next navigation.
+interface Props {
+  entry: DeepDive;
+  parent: CollectionEntry<'blog'>;
+  siblings: DeepDive[];
+  headings?: Heading[];
+}
+const { entry, parent, siblings, headings = [] } = Astro.props;
+const { data } = entry;
+
+const postSlug = parentSlugOf(entry);
+const name = nameOf(entry);
+const parentHref = `/blog/${postSlug}`;
+
+const toc = buildToc(headings);
+const showToc = toc.length >= TOC_MIN_ENTRIES;
+---
+
+<BaseLayout
+  title={`${data.title} · ${parent.data.title}`}
+  description={data.description ?? parent.data.description}
+  article={true}
+>
+  <article>
+    <div class="page-head">
+      <div class="page-head__cmd">
+        <Prompt path={`~/blog/${postSlug}`} cmd={`cat ${name}.md`} />
+      </div>
+      <p class="deep-dive-crumb">
+        ↳ deep dive from <a href={parentHref}>{parent.data.title}</a>
+      </p>
+      <h1>{data.title}</h1>
+      {
+        data.date && (
+          <p class="post-item__meta" style="margin-top:0.7rem">
+            <FormattedDate date={data.date} />
+            {data.updated && (
+              <span class="muted">· updated <FormattedDate date={data.updated} /></span>
+            )}
+          </p>
+        )
+      }
+    </div>
+
+    <div class:list={['post-body', showToc && 'post-body--with-toc']}>
+      {showToc && <Toc items={toc} />}
+      <div class="post-body__main">
+        <div class="prose">
+          <slot />
+        </div>
+
+        <DeepDiveList entries={siblings} heading="other deep dives in this post" />
+
+        <nav class="post-foot" aria-label="Back to post">
+          <span>
+            <a href={`${parentHref}#deep-dive-${name}`}>↩ back to {parent.data.title}</a>
+          </span>
+        </nav>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

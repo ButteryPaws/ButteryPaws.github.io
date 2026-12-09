@@ -591,6 +591,70 @@ pre code { background: none; border: none; padding: 0; font-size: inherit; }
   margin: 0.2rem 0.9rem 0.9rem;
 }
 
+/* deep dives --------------------------------------------------------------- */
+/* Card in a parent post: a `./name` link alone on its line (remark-deep-dives). */
+.prose aside.deep-dive {
+  margin: 1.5rem 0;
+  padding: 0.7rem 1rem 0.8rem;
+  border: 1px solid var(--border-bright);
+  border-left: 3px solid var(--cyan);
+  border-radius: var(--radius);
+  background: var(--bg-soft);
+  scroll-margin-top: 4.5rem;
+  transition: border-color 0.12s ease;
+}
+.prose aside.deep-dive::before {
+  content: '▸ deep dive';
+  display: block;
+  margin-bottom: 0.2rem;
+  color: var(--fg-dim);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.prose aside.deep-dive:hover { border-color: var(--green); }
+.deep-dive__link {
+  font-weight: 700;
+  border-bottom: none;
+}
+.deep-dive__link::after { content: ' →'; }
+/* Flash the card a reader returns to via a deep dive's back-link. */
+.prose aside.deep-dive:target { animation: deep-dive-flash 1.6s ease-out; }
+@keyframes deep-dive-flash {
+  from { background: rgba(94, 240, 138, 0.14); border-color: var(--green); }
+}
+
+/* Breadcrumb above a deep dive's title. */
+.deep-dive-crumb {
+  margin: 0.6rem 0 0;
+  color: var(--fg-dim);
+  font-size: 0.9rem;
+}
+
+/* List of deep dives: end of a parent post, and "other deep dives". */
+.deep-dives {
+  margin-top: 2rem;
+  padding: 0.9rem 1rem;
+  border: 1px dashed var(--border-bright);
+  border-radius: var(--radius);
+}
+.deep-dives__title {
+  margin: 0 0 0.5rem;
+  color: var(--fg-dim);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.deep-dives ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
+.deep-dives li::before { content: '▸ '; color: var(--fg-faint); }
+.deep-dives__desc {
+  display: block;
+  padding-left: 1.2em;
+  color: var(--fg-dim);
+  font-size: 0.88rem;
+}
+
 /* post navigation footer --------------------------------------------------- */
 .post-foot {
   margin-top: 3rem;

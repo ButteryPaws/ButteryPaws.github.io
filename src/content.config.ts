@@ -11,7 +11,8 @@ import { glob } from 'astro/loaders';
  */
 
 const blog = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/blog' }),
+  // Top-level files only: sub-folders hold a post's deep dives (see below).
+  loader: glob({ pattern: '*.{md,mdx}', base: './src/content/blog' }),
   schema: z.object({
     title: z.string(),
     description: z.string(),
@@ -66,4 +67,25 @@ const tidbytes = defineCollection({
   }),
 });
 
-export const collections = { blog, ctf, tidbytes };
+/**
+ * `deepdives` — detail pages that expand on one section of a blog post.
+ * They live next to their post: `src/content/blog/<post>/<name>.md` is served
+ * at `/blog/<post>/<name>`. The id is `<post>/<name>`, so the parent post is
+ * the first path segment. They are NOT listed in /blog, RSS, tags or home;
+ * readers reach them from the parent post (see src/lib/remark-deep-dives.ts).
+ */
+const deepdives = defineCollection({
+  loader: glob({ pattern: '*/*.{md,mdx}', base: './src/content/blog' }),
+  schema: z.object({
+    title: z.string(),
+    /** One line, shown in the parent post's list of deep dives. */
+    description: z.string().optional(),
+    date: z.coerce.date().optional(),
+    updated: z.coerce.date().optional(),
+    /** Sort key for the parent post's list of deep dives (then by title). */
+    order: z.number().optional(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { blog, ctf, tidbytes, deepdives };

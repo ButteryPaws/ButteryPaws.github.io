@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import PostLayout from '../../layouts/PostLayout.astro';
+import { deepDivesOf } from '../../lib/deepdives';
 
 // One page per non-draft blog post. `post.id` is the filename slug.
 export async function getStaticPaths() {
@@ -10,8 +11,9 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content, headings } = await render(post);
+const deepDives = await deepDivesOf(post.id);
 ---
 
-<PostLayout post={post} section="blog" headings={headings}>
+<PostLayout post={post} section="blog" headings={headings} deepDives={deepDives}>
   <Content />
 </PostLayout>

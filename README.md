@@ -47,6 +47,39 @@ draft: false          # true hides it from the build
 ---
 ```
 
+### Deep dives
+
+A long blog post can keep a section brief and move the full detail to a
+**deep dive**: a page that hangs off the post and isn't listed in `/blog`, RSS,
+tags or the home page. It lives in a folder named after the post:
+
+```
+src/content/blog/my-post.md              → /blog/my-post
+src/content/blog/my-post/scan-chain.md   → /blog/my-post/scan-chain
+```
+
+Link to it from the post with `./<name>`. A link on a line of its own becomes a
+"▸ deep dive" card, and a link inside a sentence stays a normal link:
+
+```md
+[How the scan chain was recovered](./scan-chain)
+```
+
+The build fails if a `./name` link has no matching file. Use lowercase
+kebab-case filenames. The post also gets an automatic list of its deep dives at
+the bottom, and each deep dive links back to the card the reader came from.
+
+```yaml
+---
+title: 'How the scan chain was recovered'   # the only required field
+description: 'One line, shown in the list at the end of the post.'
+date: 2026-07-07      # optional
+updated: 2026-07-08   # optional
+order: 1              # optional: position in the end-of-post list (then by title)
+draft: false
+---
+```
+
 ### CTF frontmatter
 
 Everything above, plus optional challenge metadata rendered in a card:
