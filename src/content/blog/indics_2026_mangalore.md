@@ -119,6 +119,8 @@ Eventually, it was decided that there would be two security groups and one priva
 I wanted to expand my horizons and get new ideas so instead of joining one of the Security groups where I'd been comfy, I decided to join the Privacy group. 
 We started our discussion with some common complaints we faced, such as apps tracking too much of our data, 'creepy' advertisements and lack of good data privacy enforcement in India. 
 
+One thing I would have done differently is the decision to restrict the proposals to Finance. Very few people in the room came from a Finance background. The Infosys participants may have worked with clients in the financial sector, but their expertise is primarily technical, much like the rest of ours. Our privacy group also had no participants from Infosys, so we had very little first-hand domain knowledge to draw on. As a result, we were a group of security and privacy researchers writing a proposal for a domain we mostly knew from the outside. I think it would have worked better if each group could choose a domain its members had some grounding in, or if someone with a Finance background had joined the discussion. 
+
 Since this work involves active research proposals, I won't be talking about it in detail here. 
 
 Since this was a long day, my energy was running low by the second half, so I don't have much more to say about it. Instead, I was looking forward to another pretty sunset
