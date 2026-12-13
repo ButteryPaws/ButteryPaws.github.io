@@ -1,7 +1,7 @@
 ---
 title: 'Attending my first academic seminar'
 description: 'My experience at ACM IndiCS Seminar on Designing Private and Secure Systems for Humans 2026 at Mangalore'
-date: 2026-12-09
+date: 2026-12-13
 tags: ['blog', 'security', 'experiences']
 draft: false
 ---
