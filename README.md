@@ -66,7 +66,7 @@ Link to it from the post with `./<name>`. A link on a line of its own becomes a
 ```
 
 The build fails if a `./name` link has no matching file. Use lowercase
-kebab-case filenames. The post also gets an automatic list of its deep dives at
+filenames (`-` or `_` between words). The post also gets an automatic list of its deep dives at
 the bottom, and each deep dive links back to the card the reader came from.
 
 ```yaml

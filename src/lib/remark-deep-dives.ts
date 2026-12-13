@@ -28,7 +28,7 @@ interface VFileLike {
   fail(reason: string, place?: unknown): never;
 }
 
-const LINK = /^\.\/([a-z0-9-]+)(#.*)?$/;
+const LINK = /^\.\/([a-z0-9_-]+)(#.*)?$/;
 
 export default function remarkDeepDives() {
   const blogDir = path.resolve(process.cwd(), 'src/content/blog');

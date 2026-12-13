@@ -15,4 +15,4 @@ git commit -m "actually fix"
 git commit -m "please"
 ```
 
-Drop an image in `public/` and reference it like `![alt](/my-meme.png)`.
+Drop an image in `public/` and reference it like `![alt](/my-meme.png)`. Add a caption with a title: `![alt](/my-meme.png "Caption")`.
